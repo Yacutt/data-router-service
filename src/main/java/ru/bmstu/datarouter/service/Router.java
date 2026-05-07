@@ -1,19 +1,19 @@
 package ru.bmstu.datarouter.service;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
+import ru.bmstu.datarouter.service.DatabaseRegistry;
 
 @Component
 public class Router {
+    private final DatabaseRegistry registry;
 
-    private final int dbCount;
-
-    public Router(@Value("${app.db-count}") int dbCount) {
-        this.dbCount = dbCount;
+    public Router(DatabaseRegistry registry) {
+        this.registry = registry;
     }
 
     public int resolveDbIndex(Integer type) {
+        int count = registry.getDbCount();
         if (type == null) return 0;
-        return Math.floorMod(type, dbCount);
+        return Math.floorMod(type, count);
     }
 }

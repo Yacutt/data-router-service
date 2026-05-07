@@ -1,20 +1,2 @@
-app:
-  db-count: 3
-
 server:
   port: 8081
-
-db1:
-  url: jdbc:postgresql://localhost:5432/data_db1
-  username: postgres
-  password: admin
-
-db2:
-  url: jdbc:postgresql://localhost:5432/data_db2
-  username: postgres
-  password: admin
-
-db3:
-  url: jdbc:postgresql://localhost:5432/data_db3
-  username: postgres
-  password: admin

@@ -24,6 +24,8 @@ public class DataController {
     public ResponseEntity<Map<String, Object>> createRecord(@RequestBody @Valid DataRequest request) {
         UUID id = dataService.saveData(request);
         return ResponseEntity.created(URI.create("/api/data/" + id))
-                .body(Map.of("id", id, "type", request.getType(), "randomText", request.getRandomText()));
+                .body(Map.of("id", id,
+                        "type", request.getType(),
+                        "randomText", request.getRandomText()));
     }
 }
